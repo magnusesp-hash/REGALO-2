@@ -3,79 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz Navidad - Un viaje para ti</title>
+    <title>Feliz Navidad - Nuestro Viaje</title>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: #090d16;
+            background-color: #05070e;
             color: #fff;
             font-family: 'Press Start 2P', monospace;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
             height: 100vh;
+            width: 100vw;
         }
         canvas {
             image-rendering: pixelated;
+            image-rendering: crisp-edges;
             width: 100vw;
             height: 100vh;
             object-fit: cover;
             display: block;
         }
-        /* Pantalla inicial para desbloquear el audio */
         #overlay {
             position: absolute;
             inset: 0;
-            background: rgba(9, 13, 22, 0.9);
+            background: radial-gradient(circle at center, #141b2d 0%, #05070e 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            z-index: 10;
+            z-index: 20;
             text-align: center;
             padding: 20px;
         }
-        h1 { font-size: 1.5rem; margin-bottom: 20px; color: #f7d060; line-height: 1.6; }
-        p { font-size: 0.7rem; margin-bottom: 30px; color: #a0b2c6; line-height: 1.8; }
+        h1 { font-size: clamp(1.1rem, 2.5vw, 1.8rem); margin-bottom: 20px; color: #f7d060; line-height: 1.6; text-shadow: 0 4px 0 #7e4b00; }
+        p { font-size: clamp(0.6rem, 1.2vw, 0.8rem); margin-bottom: 35px; color: #b8c7dc; line-height: 2; max-width: 600px; }
         .btn {
             background: #c0392b;
             color: #fff;
             border: 4px solid #f7d060;
-            padding: 15px 25px;
+            padding: 16px 28px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.9rem;
+            font-size: clamp(0.7rem, 1.4vw, 0.95rem);
             cursor: pointer;
             text-decoration: none;
-            box-shadow: 0 6px 0 #7e1c12;
+            box-shadow: 0 6px 0 #7e1c12, 0 0 25px rgba(247, 208, 96, 0.4);
             transition: transform 0.1s;
         }
+        .btn:hover { background: #d64536; }
         .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #7e1c12; }
-        
-        /* Botón de los billetes oculto hasta el 1:25 */
+
         #reward-container {
             position: absolute;
-            top: 25%;
+            top: 22%;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 5;
+            z-index: 15;
             text-align: center;
             display: none;
-            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation: popIn 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            width: 90%;
         }
         @keyframes popIn {
-            0% { transform: translate(-50%, -30px) scale(0.5); opacity: 0; }
+            0% { transform: translate(-50%, -40px) scale(0.4); opacity: 0; }
             100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+        }
+        #subtitle {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(0.55rem, 1.1vw, 0.75rem);
+            color: #fff;
+            text-shadow: 2px 2px 0 #000;
+            background: rgba(5, 7, 14, 0.55);
+            padding: 8px 16px;
+            border: 2px solid rgba(247, 208, 96, 0.3);
+            z-index: 10;
+            display: none;
+            text-align: center;
+            white-space: nowrap;
         }
         #timer {
             position: absolute;
-            bottom: 15px;
-            right: 20px;
-            font-size: 0.6rem;
-            color: rgba(255,255,255,0.4);
-            z-index: 5;
+            bottom: 10px;
+            right: 15px;
+            font-size: 0.55rem;
+            color: rgba(255,255,255,0.35);
+            z-index: 10;
         }
     </style>
 </head>
@@ -83,28 +97,25 @@
 
     <div id="overlay">
         <h1>🎄 FELIZ NAVIDAD 🎄</h1>
-        <p>Sube el volumen y ponte cómoda.<br>Tienes una sorpresa esperando al final del viaje.</p>
-        <button class="btn" id="start-btn">EMPEZAR VIAJE</button>
+        <p>Sube el volumen, ponte cómoda y dale al play.<br>He preparado un pequeño viaje para ti.</p>
+        <button class="btn" id="start-btn">ABRIR REGALO</button>
     </div>
 
     <div id="reward-container">
-        <h1 style="text-shadow: 3px 3px 0 #000;">¡NOS VAMOS A NUEVA YORK!</h1>
+        <h1 style="text-shadow: 3px 3px 0 #000, 0 0 20px rgba(247,208,96,0.8);">¡NOS VAMOS A NUEVA YORK!</h1>
         <br>
-        <a href="billetes.pdf" target="_blank" class="btn">VER LOS BILLETES ✈️</a>
+        <a href="billetes.pdf" target="_blank" class="btn">ABRIR BILLETES ✈️</a>
     </div>
 
+    <div id="subtitle"></div>
     <div id="timer">00:00</div>
 
-    <!-- Asegúrate de que tu archivo se llame cancion.mp3 y esté en la misma carpeta -->
     <audio id="audio" src="cancion.mp3" preload="auto"></audio>
-
     <canvas id="game"></canvas>
 
     <script>
         const canvas = document.getElementById('game');
         const ctx = canvas.getContext('2d');
-        
-        // Resolución interna baja para lograr el efecto pixel art auténtico
         const W = 480;
         const H = 270;
         canvas.width = W;
@@ -114,241 +125,530 @@
         const startBtn = document.getElementById('start-btn');
         const overlay = document.getElementById('overlay');
         const rewardContainer = document.getElementById('reward-container');
+        const subtitleEl = document.getElementById('subtitle');
         const timerEl = document.getElementById('timer');
 
         let started = false;
-        let climax = false; // Se activa en el minuto 1:25 (85 segundos)
-        let scroll = 0;
-        let time = 0;
+        let t = 0; // Tiempo sincronizado en segundos
+        let frame = 0;
+        let climax = false;
 
-        // Nieve
-        const snowflakes = Array.from({ length: 90 }, () => ({
-            x: Math.random() * W,
-            y: Math.random() * (H - 50),
-            speed: 0.3 + Math.random() * 0.7,
-            size: Math.random() > 0.7 ? 2 : 1
+        // Partículas generales
+        const snow = Array.from({ length: 120 }, () => ({
+            x: Math.random() * W, y: Math.random() * H,
+            s: 0.4 + Math.random() * 0.9, z: Math.random() > 0.7 ? 2 : 1
         }));
-
-        // Estrellas
-        const stars = Array.from({ length: 50 }, () => ({
-            x: Math.random() * W,
-            y: Math.random() * 120,
-            blink: Math.random() * Math.PI * 2
+        const stars = Array.from({ length: 90 }, () => ({
+            x: Math.random() * W, y: Math.random() * H,
+            b: Math.random() * Math.PI * 2, s: Math.random() > 0.8 ? 2 : 1
         }));
+        const smoke = [];
+        const magicParticles = [];
+        const fireworks = [];
+        const fallingTickets = [];
 
-        // Fuegos artificiales (para el 1:25)
-        let fireworks = [];
-        function spawnFirework() {
-            const colors = ['#f7d060', '#e74c3c', '#3498db', '#2ecc71', '#ffffff'];
-            const color = colors[Math.floor(Math.random() * colors.length)];
-            const fx = 60 + Math.random() * (W - 120);
-            const fy = 30 + Math.random() * 80;
-            for (let i = 0; i < 20; i++) {
-                const angle = (Math.PI * 2 / 20) * i;
-                const speed = 0.5 + Math.random() * 1.5;
-                fireworks.push({
-                    x: fx, y: fy,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    life: 50 + Math.random() * 30,
-                    color
-                });
-            }
-        }
-
-        // Edificios del skyline de Nueva York
-        const buildings = [
-            { x: 0, w: 30, h: 60 },
-            { x: 35, w: 25, h: 90 },
-            { x: 65, w: 40, h: 55 },
-            { x: 110, w: 28, h: 110 },
-            { x: 145, w: 35, h: 75 },
-            { x: 185, w: 22, h: 140, empire: true }, // Empire State
-            { x: 215, w: 38, h: 80 },
-            { x: 260, w: 25, h: 105 },
-            { x: 290, w: 45, h: 65 },
-            { x: 340, w: 30, h: 120 },
-            { x: 375, w: 35, h: 85 },
-            { x: 415, w: 30, h: 70 },
-            { x: 450, w: 35, h: 95 }
+        // Edificios de Nueva York
+        const nyBuildings = [
+            { x: 0, w: 30, h: 70 }, { x: 32, w: 28, h: 105 }, { x: 64, w: 36, h: 65 },
+            { x: 104, w: 26, h: 120 }, { x: 134, w: 34, h: 85 }, { x: 172, w: 26, h: 155, empire: true },
+            { x: 204, w: 32, h: 95 }, { x: 240, w: 28, h: 118 }, { x: 272, w: 42, h: 75 },
+            { x: 318, w: 30, h: 130, chrysler: true }, { x: 352, w: 38, h: 90 },
+            { x: 394, w: 28, h: 110 }, { x: 426, w: 34, h: 80 }, { x: 462, w: 24, h: 100 }
         ];
 
         startBtn.addEventListener('click', () => {
             overlay.style.display = 'none';
+            subtitleEl.style.display = 'block';
             started = true;
-            audio.play().catch(e => console.log("Error al reproducir:", e));
+            audio.play().catch(e => console.log("Audio:", e));
             requestAnimationFrame(loop);
         });
 
-        // Sincronización exacta con la canción (1:25 = 85 segundos)
-        audio.addEventListener('timeupdate', () => {
-            const mins = Math.floor(audio.currentTime / 60).toString().padStart(2, '0');
-            const secs = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
-            timerEl.textContent = `${mins}:${secs}`;
-
-            if (audio.currentTime >= 85 && !climax) {
-                climax = true;
-                rewardContainer.style.display = 'block';
-                spawnFirework();
+        function spawnFirework() {
+            const colors = ['#f7d060', '#ff595e', '#8ac926', '#1982c4', '#ffffff', '#ffca3a'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const fx = 50 + Math.random() * (W - 100);
+            const fy = 25 + Math.random() * 75;
+            for (let i = 0; i < 24; i++) {
+                const a = (Math.PI * 2 / 24) * i;
+                const sp = 0.6 + Math.random() * 1.4;
+                fireworks.push({ x: fx, y: fy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 55 + Math.random() * 25, color });
             }
-        });
+        }
 
-        function drawSky() {
-            const grad = ctx.createLinearGradient(0, 0, 0, 180);
+        function spawnTicket() {
+            fallingTickets.push({
+                x: Math.random() * W,
+                y: -15,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: 0.5 + Math.random() * 0.7,
+                wobble: Math.random() * Math.PI * 2
+            });
+        }
+
+        function drawPine(x, y, h, color) {
+            ctx.fillStyle = color;
+            const layers = 4;
+            for (let i = 0; i < layers; i++) {
+                const lw = (h * 0.55) * (1 - i * 0.22);
+                const ly = y - i * (h / 4);
+                ctx.fillRect(Math.floor(x - lw / 2), Math.floor(ly - h / 4), Math.floor(lw), Math.floor(h / 4));
+                // Borde de nieve
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillRect(Math.floor(x - lw / 2), Math.floor(ly - h / 4), Math.floor(lw), 2);
+                ctx.fillStyle = color;
+            }
+        }
+
+        function drawGlow(x, y, r, color) {
+            const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+            g.addColorStop(0, color);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+
+        // === ESCENA 1 y 2: CABAÑA NAVIDEÑA + DECORACIÓN + REGALOS (0s a 38s) ===
+        function drawCabinScene() {
+            // Cielo degradado nocturno estilo Kingdom Two Crowns
+            const grad = ctx.createLinearGradient(0, 0, 0, 210);
+            grad.addColorStop(0, '#070b14');
+            grad.addColorStop(0.6, '#132038');
+            grad.addColorStop(1, '#1e3554');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Estrellas y luna
+            stars.forEach(s => {
+                if (s.y < 150) {
+                    const a = 0.3 + 0.7 * Math.abs(Math.sin(frame * 0.03 + s.b));
+                    ctx.fillStyle = `rgba(255,255,255,${a})`;
+                    ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.s, s.s);
+                }
+            });
+            drawGlow(390, 48, 45, 'rgba(254, 240, 138, 0.25)');
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(380, 38, 20, 20);
+            ctx.fillStyle = '#132038';
+            ctx.fillRect(385, 36, 16, 16);
+
+            // Montañas lejanas
+            ctx.fillStyle = '#0e192b';
+            for (let i = 0; i < 6; i++) {
+                const mx = i * 95 - 20;
+                ctx.beginPath();
+                ctx.moveTo(mx, 200); ctx.lineTo(mx + 55, 110 + (i % 2) * 20); ctx.lineTo(mx + 110, 200);
+                ctx.fill();
+            }
+
+            // Bosque en paralaje (fondo)
+            for (let i = 0; i < 16; i++) {
+                drawPine(i * 34 + 10, 200, 48 + (i % 3) * 14, '#0f2933');
+            }
+
+            // Suelo nevado y reflejo
+            ctx.fillStyle = '#dbeafe';
+            ctx.fillRect(0, 198, W, 16);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(0, 214, W, 6);
+            ctx.fillStyle = '#0b1424';
+            ctx.fillRect(0, 220, W, 50);
+
+            // Cabaña de madera (izquierda-centro)
+            const cx = 130, cy = 138;
+            // Chimenea
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(cx + 85, cy - 30, 16, 35);
+            if (t > 2) {
+                if (frame % 10 === 0) smoke.push({ x: cx + 92, y: cy - 32, life: 90, s: 3 });
+                smoke.forEach((p, idx) => {
+                    p.y -= 0.4; p.x += Math.sin(frame * 0.05 + idx) * 0.25; p.life--;
+                    ctx.fillStyle = `rgba(203,213,225,${p.life / 140})`;
+                    ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.s + (90 - p.life) * 0.05, p.s + (90 - p.life) * 0.05);
+                    if (p.life <= 0) smoke.splice(idx, 1);
+                });
+            }
+            // Paredes
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(cx, cy, 120, 62);
+            ctx.fillStyle = '#78350f';
+            for (let wy = cy + 4; wy < cy + 60; wy += 8) ctx.fillRect(cx, wy, 120, 5);
+            // Tejado triangular nevado
+            ctx.fillStyle = '#334155';
+            for (let i = 0; i < 36; i++) {
+                ctx.fillRect(cx - 12 + i * 1.9, cy - i, 144 - i * 3.8, 2);
+            }
+            ctx.fillStyle = '#f1f5f9';
+            for (let i = 0; i < 8; i++) {
+                ctx.fillRect(cx - 12 + i * 1.9, cy - i, 144 - i * 3.8, 2);
+            }
+
+            // Puerta y ventanas cálidas
+            ctx.fillStyle = '#29150b';
+            ctx.fillRect(cx + 50, cy + 28, 20, 34);
+            ctx.fillStyle = '#f7d060';
+            ctx.fillRect(cx + 65, cy + 44, 2, 2); // pomo
+            // Ventanas con luz cálida
+            const winGlow = t > 1 ? 0.9 : 0.2;
+            drawGlow(cx + 26, cy + 36, 38, `rgba(253, 224, 71, ${winGlow * 0.45})`);
+            drawGlow(cx + 94, cy + 36, 38, `rgba(253, 224, 71, ${winGlow * 0.45})`);
+            ctx.fillStyle = t > 1 ? '#fde047' : '#1e293b';
+            ctx.fillRect(cx + 16, cy + 26, 20, 20);
+            ctx.fillRect(cx + 84, cy + 26, 20, 20);
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(cx + 25, cy + 26, 2, 20); ctx.fillRect(cx + 16, cy + 35, 20, 2);
+            ctx.fillRect(cx + 93, cy + 26, 2, 20); ctx.fillRect(cx + 84, cy + 35, 20, 2);
+
+            // Guirnalda de luces que se va encendiendo (t > 4)
+            if (t > 4) {
+                const colors = ['#ff595e', '#f7d060', '#8ac926', '#38bdf8'];
+                const count = Math.min(18, Math.floor((t - 4) * 3));
+                for (let i = 0; i < count; i++) {
+                    const lx = cx - 6 + i * 7.5;
+                    const ly = cy + 2 + (i % 2) * 3;
+                    const col = colors[(i + Math.floor(frame / 18)) % colors.length];
+                    ctx.fillStyle = col;
+                    ctx.fillRect(Math.floor(lx), Math.floor(ly), 3, 3);
+                }
+            }
+
+            // Árbol de Navidad grande a la derecha de la cabaña (aparece en t > 6)
+            const tx = 315, ty = 200;
+            if (t > 6) {
+                ctx.fillStyle = '#451a03';
+                ctx.fillRect(tx - 4, ty - 12, 8, 12);
+                drawPine(tx, ty - 10, 82, '#14532d');
+            }
+            // Bolas y luces del árbol (t > 9)
+            if (t > 9) {
+                const ornaments = [
+                    [-12, -26, '#ff595e'], [10, -24, '#f7d060'], [0, -38, '#38bdf8'],
+                    [-8, -50, '#f7d060'], [8, -48, '#ff595e'], [-2, -62, '#8ac926']
+                ];
+                ornaments.forEach((o, i) => {
+                    if (t > 9 + i * 1.2) {
+                        ctx.fillStyle = o[2];
+                        ctx.fillRect(tx + o[0], ty + o[1], 3, 3);
+                    }
+                });
+            }
+            // Estrella en la punta (t > 16)
+            if (t > 16) {
+                drawGlow(tx, ty - 84, 24, 'rgba(253, 224, 71, 0.7)');
+                ctx.fillStyle = '#fef08a';
+                ctx.fillRect(tx - 3, ty - 87, 6, 6);
+                ctx.fillRect(tx - 5, ty - 85, 10, 2);
+                ctx.fillRect(tx - 1, ty - 89, 2, 10);
+            }
+
+            // Regalos debajo del árbol (aparecen en t > 20)
+            if (t > 20) {
+                // Regalo rojo
+                ctx.fillStyle = '#dc2626';
+                ctx.fillRect(tx - 24, ty - 12, 14, 12);
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(tx - 18, ty - 12, 2, 12); ctx.fillRect(tx - 24, ty - 7, 14, 2);
+            }
+            if (t > 22) {
+                // Regalo azul
+                ctx.fillStyle = '#2563eb';
+                ctx.fillRect(tx + 12, ty - 10, 12, 10);
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(tx + 17, ty - 10, 2, 10);
+            }
+            // Regalo central DORADO MÁGICO (t > 25)
+            if (t > 25) {
+                const shake = (t > 28 && t < 32) ? Math.sin(frame * 1.5) * 2 : 0;
+                const open = t >= 32;
+                const gx = tx - 8 + shake, gy = ty - 15;
+                drawGlow(tx, ty - 8, open ? 95 : 32, 'rgba(253, 224, 71, 0.55)');
+                ctx.fillStyle = '#eab308';
+                ctx.fillRect(gx, gy, 16, 15);
+                ctx.fillStyle = '#b91c1c';
+                ctx.fillRect(gx + 7, gy, 2, 15);
+                // Tapa abriéndose
+                const lidY = open ? gy - 14 - (t - 32) * 18 : gy - 3;
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(gx - 1, lidY, 18, 4);
+
+                // Magia saliendo del regalo (t >= 32)
+                if (open) {
+                    const beamW = Math.min(260, (t - 32) * 45);
+                    const beamGrad = ctx.createLinearGradient(0, ty, 0, 0);
+                    beamGrad.addColorStop(0, 'rgba(254, 240, 138, 0.9)');
+                    beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+                    ctx.fillStyle = beamGrad;
+                    ctx.fillRect(tx - beamW / 2, 0, beamW, ty - 12);
+
+                    for (let i = 0; i < 4; i++) {
+                        magicParticles.push({
+                            x: tx + (Math.random() - 0.5) * 20, y: ty - 15,
+                            vx: (Math.random() - 0.5) * 2, vy: -1.5 - Math.random() * 2.5,
+                            life: 70, c: Math.random() > 0.4 ? '#fef08a' : '#ffffff'
+                        });
+                    }
+                }
+            }
+
+            // Nieve cayendo
+            ctx.fillStyle = '#fff';
+            snow.forEach(s => {
+                s.y += s.s; s.x -= 0.35;
+                if (s.y > 200) { s.y = 0; s.x = Math.random() * W; }
+                if (s.x < 0) s.x = W;
+                ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.z, s.z);
+            });
+
+            // Dibujar partículas mágicas
+            magicParticles.forEach((p, idx) => {
+                p.x += p.vx; p.y += p.vy; p.life--;
+                ctx.fillStyle = p.c;
+                ctx.fillRect(Math.floor(p.x), Math.floor(p.y), 2, 2);
+                if (p.life <= 0) magicParticles.splice(idx, 1);
+            });
+        }
+
+        // === ESCENA 3: VIAJE POR EL CIELO Y LA TIERRA (38s a 58s) ===
+        function drawSpaceScene() {
+            const p = (t - 38) / 20; // progreso de 0 a 1
+            ctx.fillStyle = '#03050a';
+            ctx.fillRect(0, 0, W, H);
+
+            // Estrellas rápidas
+            stars.forEach(s => {
+                const sy = (s.y + frame * 0.4) % H;
+                ctx.fillStyle = `rgba(255,255,255,${0.4 + 0.6 * Math.abs(Math.sin(frame * 0.05 + s.b))})`;
+                ctx.fillRect(Math.floor(s.x), Math.floor(sy), s.s, s.s);
+            });
+
+            // Planeta Tierra en pixel art
+            const ex = W / 2, ey = H / 2 + 12, er = 72;
+            drawGlow(ex, ey, er + 32, 'rgba(56, 189, 248, 0.35)');
+            ctx.fillStyle = '#1d4ed8';
+            ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.fill();
+
+            // Continentes estilizados (Europa derecha, América izquierda)
+            ctx.save();
+            ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.clip();
+            ctx.fillStyle = '#15803d';
+            // América
+            ctx.fillRect(ex - 58, ey - 38, 32, 34);
+            ctx.fillRect(ex - 48, ey - 4, 18, 22);
+            ctx.fillRect(ex - 36, ey + 18, 24, 38);
+            // Europa / África
+            ctx.fillRect(ex + 18, ey - 40, 42, 26);
+            ctx.fillRect(ex + 22, ey - 10, 38, 48);
+            // Nubes suaves pasando
+            ctx.fillStyle = 'rgba(255,255,255,0.28)';
+            ctx.fillRect(ex - 80 + ((frame * 0.3) % 160), ey - 20, 34, 6);
+            ctx.fillRect(ex - 60 + ((frame * 0.25) % 150), ey + 15, 28, 5);
+            ctx.restore();
+
+            // Arco punteado del viaje (España -> Nueva York)
+            const sx = ex + 26, sy = ey - 24;
+            const dx = ex - 38, dy = ey - 22;
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.6)';
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.quadraticCurveTo(ex - 6, ey - 68, dx, dy);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Avión recorriendo la curva
+            const u = Math.min(1, p * 1.05);
+            const ax = (1 - u) * (1 - u) * sx + 2 * (1 - u) * u * (ex - 6) + u * u * dx;
+            const ay = (1 - u) * (1 - u) * sy + 2 * (1 - u) * u * (ey - 68) + u * u * dy;
+            drawGlow(ax, ay, 18, 'rgba(253, 224, 71, 0.8)');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(Math.floor(ax - 5), Math.floor(ay - 2), 10, 3);
+            ctx.fillRect(Math.floor(ax - 1), Math.floor(ay - 5), 3, 9);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(Math.floor(ax + 4), Math.floor(ay - 4), 2, 4);
+
+            // Marcadores de Madrid y NYC
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(sx - 2, sy - 2, 4, 4);
+            ctx.fillRect(dx - 2, dy - 2, 4, 4);
+        }
+
+        // === ESCENA 4 y 5: NUEVA YORK + CLÍMAX 1:25 (58s en adelante) ===
+        function drawNYCScene() {
+            const grad = ctx.createLinearGradient(0, 0, 0, 190);
             if (climax) {
-                grad.addColorStop(0, '#0f172a');
-                grad.addColorStop(1, '#312e81');
+                grad.addColorStop(0, '#090b1f');
+                grad.addColorStop(0.6, '#1e1b4b');
+                grad.addColorStop(1, '#4c1d95');
             } else {
-                grad.addColorStop(0, '#090d16');
+                grad.addColorStop(0, '#060913');
                 grad.addColorStop(1, '#1e293b');
             }
             ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, W, 190);
+            ctx.fillRect(0, 0, W, 195);
 
             // Estrellas
             stars.forEach(s => {
-                const alpha = 0.4 + 0.6 * Math.abs(Math.sin(time * 0.03 + s.blink));
-                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-                ctx.fillRect(Math.floor(s.x), Math.floor(s.y), 1, 1);
+                if (s.y < 140) {
+                    const a = 0.4 + 0.6 * Math.abs(Math.sin(frame * 0.04 + s.b));
+                    ctx.fillStyle = `rgba(255,255,255,${a})`;
+                    ctx.fillRect(Math.floor(s.x), Math.floor(s.y), 1, 1);
+                }
             });
 
-            // Luna
-            ctx.fillStyle = '#fef08a';
-            ctx.fillRect(380, 30, 18, 18);
-            ctx.fillStyle = '#fde047';
-            ctx.fillRect(382, 28, 14, 22);
-        }
+            // Fuegos artificiales en el clímax
+            if (climax) {
+                if (Math.random() < 0.07) spawnFirework();
+                fireworks.forEach((f, idx) => {
+                    f.x += f.vx; f.y += f.vy; f.vy += 0.025; f.life--;
+                    ctx.fillStyle = f.color;
+                    ctx.fillRect(Math.floor(f.x), Math.floor(f.y), 2, 2);
+                    if (f.life <= 0) fireworks.splice(idx, 1);
+                });
+            }
 
-        function drawSkyline() {
-            const groundY = 190;
-            const cityScroll = (scroll * 0.25) % W;
-
-            for (let repeat = 0; repeat < 2; repeat++) {
-                const offsetX = -cityScroll + repeat * W;
-                buildings.forEach(b => {
-                    const bx = Math.floor(b.x + offsetX);
+            // Skyline con paralaje lento
+            const groundY = 192;
+            const cityOffset = Math.floor(frame * (climax ? 0.5 : 0.25)) % W;
+            for (let rep = 0; rep < 2; rep++) {
+                const ox = -cityOffset + rep * W;
+                nyBuildings.forEach(b => {
+                    const bx = Math.floor(b.x + ox);
                     const by = groundY - b.h;
-                    
-                    // Silueta del edificio
-                    ctx.fillStyle = '#0f172a';
+                    ctx.fillStyle = '#0b1120';
                     ctx.fillRect(bx, by, b.w, b.h);
-
-                    // Antena del Empire State
                     if (b.empire) {
-                        ctx.fillRect(bx + 6, by - 12, 10, 12);
-                        ctx.fillRect(bx + 10, by - 30, 2, 18);
-                        ctx.fillStyle = climax ? '#ef4444' : '#f7d060';
-                        ctx.fillRect(bx + 10, by - 32, 2, 2); // Luz roja/dorada
+                        ctx.fillRect(bx + 7, by - 14, 12, 14);
+                        ctx.fillRect(bx + 12, by - 32, 2, 18);
+                        drawGlow(bx + 13, by - 30, 14, 'rgba(239, 68, 68, 0.7)');
+                        ctx.fillStyle = '#ef4444';
+                        ctx.fillRect(bx + 12, by - 34, 2, 3);
                     }
-
+                    if (b.chrysler) {
+                        ctx.fillStyle = '#cbd5e1';
+                        ctx.fillRect(bx + 6, by - 10, 18, 10);
+                        ctx.fillRect(bx + 12, by - 22, 6, 12);
+                    }
                     // Ventanas iluminadas
-                    const windowColor = climax ? '#fde047' : 'rgba(247, 208, 96, 0.5)';
-                    ctx.fillStyle = windowColor;
-                    for (let wy = by + 6; wy < groundY - 6; wy += 8) {
-                        for (let wx = bx + 4; wx < bx + b.w - 4; wx += 6) {
-                            if (((wx * 13 + wy * 7) % 5) !== 0) {
+                    for (let wy = by + 6; wy < groundY - 8; wy += 7) {
+                        for (let wx = bx + 4; wx < bx + b.w - 4; wx += 5) {
+                            if (((wx * 17 + wy * 11) % 4) !== 0) {
+                                ctx.fillStyle = climax ? '#fef08a' : 'rgba(253, 224, 71, 0.55)';
                                 ctx.fillRect(wx, wy, 2, 3);
                             }
                         }
                     }
                 });
             }
-        }
 
-        function drawGroundAndWater() {
-            // Suelo / Puente nevado
+            // Árbol gigante estilo Rockefeller en primer plano
+            const rx = 95;
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(rx - 4, groundY - 8, 8, 8);
+            drawPine(rx, groundY - 6, 68, '#14532d');
+            drawGlow(rx, groundY - 72, 22, 'rgba(254, 240, 138, 0.8)');
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(rx - 3, groundY - 75, 6, 6);
+            for (let i = 0; i < 12; i++) {
+                ctx.fillStyle = ['#ff595e', '#facc15', '#38bdf8'][(i + Math.floor(frame / 12)) % 3];
+                ctx.fillRect(rx - 14 + (i % 5) * 7, groundY - 22 - Math.floor(i / 5) * 14, 2, 2);
+            }
+
+            // Avenida y puente nevado
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, groundY, W, 16);
             ctx.fillStyle = '#cbd5e1';
-            ctx.fillRect(0, 190, W, 6);
-            ctx.fillStyle = '#334155';
-            ctx.fillRect(0, 196, W, 12);
+            ctx.fillRect(0, groundY, W, 3);
 
-            // Farolas pasando en primer plano
-            const lampScroll = (scroll * 1.2) % 120;
-            for (let lx = -lampScroll; lx < W; lx += 120) {
-                ctx.fillStyle = '#1e293b';
-                ctx.fillRect(Math.floor(lx), 160, 2, 30);
-                // Luz cálida estilo Kingdom Two Crowns
-                const lightGrad = ctx.createRadialGradient(lx + 1, 160, 1, lx + 1, 160, climax ? 28 : 20);
-                lightGrad.addColorStop(0, 'rgba(253, 224, 71, 0.8)');
-                lightGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-                ctx.fillStyle = lightGrad;
-                ctx.fillRect(lx - 28, 132, 58, 58);
+            // Taxis amarillos pasando
+            for (let i = 0; i < 3; i++) {
+                const tx = (frame * (1.1 + i * 0.3) + i * 180) % (W + 40) - 20;
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(Math.floor(tx), groundY + 4, 18, 6);
+                ctx.fillRect(Math.floor(tx + 3), groundY + 1, 10, 4);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(Math.floor(tx + 2), groundY + 9, 4, 3);
+                ctx.fillRect(Math.floor(tx + 12), groundY + 9, 4, 3);
+                drawGlow(tx + 19, groundY + 6, 12, 'rgba(254, 240, 138, 0.5)');
             }
 
-            // Agua con reflejo oscuro
-            ctx.fillStyle = '#090d16';
+            // Río Hudson con reflejos de luces
+            ctx.fillStyle = '#070b14';
             ctx.fillRect(0, 208, W, H - 208);
-
-            // Líneas de reflejo en el agua
-            for (let i = 0; i < 15; i++) {
-                const ry = 212 + i * 4;
-                const rx = (Math.sin(time * 0.05 + i) * 10 + i * 35) % W;
-                ctx.fillStyle = climax ? 'rgba(253, 224, 71, 0.25)' : 'rgba(203, 213, 225, 0.15)';
-                ctx.fillRect(Math.floor(rx), ry, 25, 1);
+            for (let i = 0; i < 28; i++) {
+                const ry = 212 + (i * 2.2);
+                const rx2 = (i * 23 + Math.sin(frame * 0.04 + i) * 12) % W;
+                ctx.fillStyle = climax ? 'rgba(253, 224, 71, 0.35)' : 'rgba(253, 224, 71, 0.16)';
+                ctx.fillRect(Math.floor(rx2), Math.floor(ry), 18, 1);
             }
-        }
 
-        function drawCharacters() {
-            // Dos pequeños personajes caminando juntos
-            const bob = Math.abs(Math.sin(time * 0.15)) * 2;
-            const px = 140;
-            const py = 176 - bob;
-
-            // Él (abrigo azul oscuro y gorro navideño)
-            ctx.fillStyle = '#1e3a8a';
-            ctx.fillRect(px, py + 6, 6, 8); // cuerpo
-            ctx.fillStyle = '#fcd34d';
-            ctx.fillRect(px + 1, py + 2, 4, 4); // cara
-            ctx.fillStyle = '#ef4444';
-            ctx.fillRect(px, py, 6, 2); // gorro
-
-            // Ella (abrigo rojo)
-            const px2 = px + 10;
-            const py2 = 177 - Math.abs(Math.sin(time * 0.15 + 1)) * 2;
-            ctx.fillStyle = '#b91c1c';
-            ctx.fillRect(px2, py2 + 5, 6, 8);
-            ctx.fillStyle = '#fcd34d';
-            ctx.fillRect(px2 + 1, py2 + 1, 4, 4);
-            ctx.fillStyle = '#78350f';
-            ctx.fillRect(px2, py2, 6, 2); // pelo
-        }
-
-        function drawSnowAndFireworks() {
             // Nieve
-            ctx.fillStyle = '#ffffff';
-            snowflakes.forEach(s => {
-                s.y += climax ? s.speed * 1.8 : s.speed;
-                s.x -= climax ? 0.8 : 0.3;
-                if (s.y > 190) { s.y = 0; s.x = Math.random() * W; }
+            ctx.fillStyle = '#fff';
+            snow.forEach(s => {
+                s.y += climax ? s.s * 1.6 : s.s;
+                s.x -= 0.4;
+                if (s.y > 200) { s.y = 0; s.x = Math.random() * W; }
                 if (s.x < 0) s.x = W;
-                ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.size, s.size);
+                ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.z, s.z);
             });
 
-            // Fuegos artificiales
+            // ¡LLUVIA DE BILLETES DORADOS EN EL 1:25!
             if (climax) {
-                if (Math.random() < 0.04) spawnFirework();
-                fireworks.forEach((f, idx) => {
-                    f.x += f.vx;
-                    f.y += f.vy;
-                    f.vy += 0.02; // gravedad
-                    f.life--;
-                    ctx.fillStyle = f.color;
-                    ctx.fillRect(Math.floor(f.x), Math.floor(f.y), 2, 2);
-                    if (f.life <= 0) fireworks.splice(idx, 1);
+                if (frame % 14 === 0) spawnTicket();
+                fallingTickets.forEach((tk, idx) => {
+                    tk.y += tk.vy;
+                    tk.x += tk.vx + Math.sin(frame * 0.06 + tk.wobble) * 0.4;
+                    ctx.fillStyle = '#fef08a';
+                    ctx.fillRect(Math.floor(tk.x), Math.floor(tk.y), 14, 8);
+                    ctx.fillStyle = '#b91c1c';
+                    ctx.fillRect(Math.floor(tk.x + 2), Math.floor(tk.y + 3), 10, 2);
+                    if (tk.y > H + 10) fallingTickets.splice(idx, 1);
                 });
             }
         }
 
+        function updateSubtitles() {
+            if (t < 10) subtitleEl.textContent = "Una noche mágica de Navidad...";
+            else if (t < 24) subtitleEl.textContent = "Decorando la casa con ilusión...";
+            else if (t < 38) subtitleEl.textContent = "Y un regalo muy especial bajo el árbol...";
+            else if (t < 58) subtitleEl.textContent = "Un viaje hacia el otro lado del océano...";
+            else if (t < 85) subtitleEl.textContent = "Bienvenidos a la ciudad que nunca duerme...";
+            else subtitleEl.style.display = 'none';
+        }
+
         function loop() {
             if (!started) return;
-            time++;
-            scroll += climax ? 1.5 : 0.6;
+            frame++;
+            t = audio.currentTime || 0;
 
-            drawSky();
-            drawSkyline();
-            drawGroundAndWater();
-            drawCharacters();
-            drawSnowAndFireworks();
+            const mins = Math.floor(t / 60).toString().padStart(2, '0');
+            const secs = Math.floor(t % 60).toString().padStart(2, '0');
+            timerEl.textContent = `${mins}:${secs}`;
+
+            if (t >= 85 && !climax) {
+                climax = true;
+                rewardContainer.style.display = 'block';
+                for (let i = 0; i < 4; i++) spawnFirework();
+                for (let i = 0; i < 10; i++) spawnTicket();
+            }
+
+            updateSubtitles();
+
+            if (t < 38) drawCabinScene();
+            else if (t < 58) drawSpaceScene();
+            else drawNYCScene();
+
+            // Fundido suave entre escenas
+            let fade = 0;
+            if (t > 36.5 && t < 38) fade = (t - 36.5) / 1.5;
+            else if (t >= 38 && t < 39.5) fade = 1 - (t - 38) / 1.5;
+            else if (t > 56.5 && t < 58) fade = (t - 56.5) / 1.5;
+            else if (t >= 58 && t < 59.5) fade = 1 - (t - 58) / 1.5;
+
+            if (fade > 0) {
+                ctx.fillStyle = `rgba(255, 250, 220, ${fade})`;
+                ctx.fillRect(0, 0, W, H);
+            }
 
             requestAnimationFrame(loop);
         }
